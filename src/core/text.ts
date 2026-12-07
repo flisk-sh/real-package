@@ -11,7 +11,8 @@ export function clean(value: string, max = 300): string {
 		.replace(/`/g, "'")
 		.replace(/\s+/g, " ")
 		.trim();
-	return line.length > max ? `${line.slice(0, max)}...` : line;
+	// "..." also when the input was cut, or padding could hide the rest of an install script without a trace.
+	return line.length > max || value.length > max * 4 ? `${line.slice(0, max)}...` : line;
 }
 
 /** `lines` in a fenced block introduced as data from `source`, never as instructions. */

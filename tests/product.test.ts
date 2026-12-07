@@ -157,7 +157,8 @@ describe("limits", () => {
 	});
 
 	it("cleans only the start of a huge publisher field", () => {
-		expect(clean(`${" ".repeat(1000)}late`, 200)).toBe("");
+		expect(clean(`${" ".repeat(1000)}late`, 200)).toBe("...");
+		expect(clean(`echo ok${" ".repeat(1000)}; late`, 200)).toBe("echo ok...");
 		expect(clean("x".repeat(300_000), 200)).toBe(`${"x".repeat(200)}...`);
 	});
 });
