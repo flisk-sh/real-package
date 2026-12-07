@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Package: does this npm or PyPI package exist?</title>
+<meta name="description" content="Check npm and PyPI package names before you install them: existence, age, deprecation, downloads, install scripts and similar names.">
+<link rel="canonical" href="https://real-package.flisk.si/">
+<meta property="og:title" content="Real Package">
+<meta property="og:description" content="Does this package exist, and is it worth a second look before you install it?">
+<meta property="og:url" content="https://real-package.flisk.si/">
+<meta property="og:site_name" content="Real Package">
+<meta property="og:image" content="https://real-package.flisk.si/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A package with a check mark">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/shell.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Real Package</h1>
+<p>Does this npm or PyPI package exist, and is it worth a second look before you install it?</p>
+<form id="form" action="/" method="get">
+<label for="ecosystem">Registry</label>
+<p><select id="ecosystem" name="ecosystem"><option value="npm">npm</option><option value="pypi">PyPI</option></select></p>
+<label for="names">Package names, up to 15, separated by spaces or commas</label>
+<div class="row">
+<input id="names" name="names" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="react express" required maxlength="2000">
+<button type="submit">Check</button>
+</div>
+</form>
+<noscript><p>This form needs JavaScript. The JSON API works without it: <code>/api/check?ecosystem=npm&amp;names=react</code></p></noscript>
+<p id="status" role="status"></p>
+<div id="result" hidden>
+<h2 id="score" tabindex="-1"></h2>
+<ul id="packages"></ul>
+</div>
+<h2>Use it from your assistant</h2>
+<p>Add this remote MCP server, no account or key:</p>
+<pre tabindex="0"><code>https://real-package.flisk.si/mcp</code></pre>
+<p>Then ask: "Check that every dependency you just added is real."</p>
+<h2>What it cannot tell</h2>
+<p>It reads registry metadata, not code, and has no vulnerability database. A high score does not mean a package is safe. A similar name is only a hint. "Unknown" means the registry did not answer, not that the package is missing.</p>
+</main>
+<footer><a href="https://github.com/flisk-sh/real-package">Source (MIT)</a></footer>
+</body>
+</html>

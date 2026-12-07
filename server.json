@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "si.flisk/real-package",
+  "title": "Real Package",
+  "description": "Check npm and PyPI names before installing: existence, age, deprecation, install scripts.",
+  "version": "1.0.0",
+  "websiteUrl": "https://real-package.flisk.si/",
+  "repository": {
+    "url": "https://github.com/flisk-sh/real-package",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://real-package.flisk.si/mcp"
+    }
+  ]
+}
