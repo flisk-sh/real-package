@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { route } from "../src/core/http";
+import { clean } from "../src/core/text";
 import { createApp, target } from "../src/product/app";
 import { nearName } from "../src/product/popular";
 import { FETCH_BUDGET, lookUp, MAX_NAMES, readTime } from "../src/product/registry";
@@ -145,6 +146,20 @@ describe("unreadable answers are never a pass", () => {
 		network(npm("patched", { version: "2.1.0-security" }, "2020-01-01T00:00:00Z", 5000));
 		expect((await lookUp("npm", ["patched"]))[0].status).toBe("found");
 		expect(target("npm", ["-"])).toHaveProperty("error");
+	});
+});
+
+describe("limits", () => {
+	it("does not score 100 when the age is unknown", () => {
+		const [pkg] = score("npm", [{ name: "good", status: "found", detailsRead: true, weeklyDownloads: 5_000_000 }], NOW).packages;
+		expect(pkg.score).toBe(85);
+		expect(pkg.misses[0].problem).toContain("Age unknown");
+	});
+
+	it("cleans only the start of a huge publisher field", () => {
+		expect(clean(`${" ".repeat(1000)}late`, 200)).toBe("...");
+		expect(clean(`echo ok${" ".repeat(1000)}; late`, 200)).toBe("echo ok...");
+		expect(clean("x".repeat(300_000), 200)).toBe(`${"x".repeat(200)}...`);
 	});
 });
 

@@ -1,0 +1,21 @@
+{
+  "name": "real-package",
+  "displayName": "Real Package plugin",
+  "version": "1.0.0",
+  "description": "Check that an npm or PyPI package is real before you install it: age, deprecation, install scripts and a score out of 100. Free, no account.",
+  "author": {
+    "name": "Flisk",
+    "url": "https://flisk.sh"
+  },
+  "license": "MIT",
+  "keywords": [
+    "npm",
+    "pypi",
+    "dependencies",
+    "hallucinated packages",
+    "typosquatting",
+    "supply chain",
+    "mcp"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

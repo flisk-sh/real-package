@@ -19,8 +19,8 @@ function item(p) {
 	].filter(Boolean);
 	if (facts.length) li.append(el("div", facts.join(", "), "note"));
 	if (p.note) li.append(el("div", p.note, "note"));
-	if (p.deprecated) li.append(el("div", `Publisher's message: ${p.deprecated.slice(0, 200)}`));
-	for (const s of p.scripts ?? []) li.append(el("div", `Install script, ${s.slice(0, 200)}`));
+	if (p.deprecated) li.append(el("div", `Publisher's message: ${p.deprecated}`));
+	for (const s of p.scripts ?? []) li.append(el("div", `Install script, ${s}`));
 	const misses = el("ul");
 	misses.append(...p.misses.map((m) => el("li", `${m.problem} ${m.fix} (-${m.points})`)));
 	if (p.misses.length) li.append(misses);

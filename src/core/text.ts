@@ -4,12 +4,15 @@
 
 /** One line, no control, invisible or bidi characters, no backticks (they would close the block), at most `max`. */
 export function clean(value: string, max = 300): string {
+	// A publisher's field can be hundreds of KB; only its start is cleaned, to stay within the Worker's CPU time.
 	const line = value
+		.slice(0, max * 4)
 		.replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cn}\p{Default_Ignorable_Code_Point}\u2028\u2029]+/gu, " ")
 		.replace(/`/g, "'")
 		.replace(/\s+/g, " ")
 		.trim();
-	return line.length > max ? `${line.slice(0, max)}...` : line;
+	// "..." also when the input was cut, or padding could hide the rest of an install script without a trace.
+	return line.length > max || value.length > max * 4 ? `${line.slice(0, max)}...` : line;
 }
 
 /** `lines` in a fenced block introduced as data from `source`, never as instructions. */
