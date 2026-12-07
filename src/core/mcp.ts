@@ -32,11 +32,23 @@ export interface Tool {
 	run(args: Record<string, unknown>): Promise<string | { error: string }>;
 }
 
+export interface Prompt {
+	definition: {
+		name: string;
+		title: string;
+		description: string;
+		arguments: { name: string; description: string; required: boolean }[];
+	};
+	/** The user message to send, or { error } when the arguments will not do. */
+	get(args: Record<string, unknown>): { text: string } | { error: string };
+}
+
 export interface McpServer {
 	info: { name: string; title: string; version: string };
 	/** Models pick tools from this text, so lead with the question a person asks. */
 	instructions: string;
 	tools: Tool[];
+	prompts?: Prompt[];
 }
 
 interface JsonRpcRequest {
@@ -149,6 +161,7 @@ async function handleOne(
 		return rpcError(message?.id, -32600, "Invalid request");
 	const { id, method, params } = message;
 	if (id === undefined) return undefined;
+	const capabilities = { tools: {}, ...(server.prompts && { prompts: {} }) };
 	// 2026-07-28 wants `resultType` on every result and asks for the server's name beside it. Older clients get the
 	// result without them.
 	const ok = (result: object) => ({
@@ -170,7 +183,7 @@ async function handleOne(
 				protocolVersion: LEGACY_VERSIONS.includes(asked)
 					? asked
 					: LEGACY_VERSIONS[0],
-				capabilities: { tools: {} },
+				capabilities,
 				serverInfo: server.info,
 				instructions: server.instructions,
 			});
@@ -183,7 +196,7 @@ async function handleOne(
 				result: {
 					resultType: "complete",
 					supportedVersions: PROTOCOL_VERSIONS,
-					capabilities: { tools: {} },
+					capabilities,
 					instructions: server.instructions,
 					_meta: { [META_SERVER_INFO]: server.info },
 					...CACHE_HINT,
@@ -194,6 +207,21 @@ async function handleOne(
 		case "tools/list": {
 			const tools = server.tools.map((t) => t.definition);
 			return ok(modern ? { tools, ...CACHE_HINT } : { tools });
+		}
+		case "prompts/list": {
+			const prompts = (server.prompts ?? []).map((p) => p.definition);
+			return ok(modern ? { prompts, ...CACHE_HINT } : { prompts });
+		}
+		case "prompts/get": {
+			const prompt = server.prompts?.find((p) => p.definition.name === params?.name);
+			if (!prompt) return rpcError(id, -32602, "Unknown prompt");
+			const out = prompt.get((params?.arguments as Record<string, unknown>) ?? {});
+			return "error" in out
+				? rpcError(id, -32602, out.error)
+				: ok({
+						description: prompt.definition.description,
+						messages: [{ role: "user", content: { type: "text", text: out.text } }],
+					});
 		}
 		case "tools/call": {
 			const tool = server.tools.find((t) => t.definition.name === params?.name);

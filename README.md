@@ -25,6 +25,8 @@ Claude Code plugin (skill and server), for those with access to this repository,
 
 JSON API: `GET /api/check?ecosystem=npm&names=react,express`
 
+MCP prompt: `check_dependencies(ecosystem, names)`. Privacy: [`/privacy`](public/privacy.html).
+
 ## Score
 
 Each package starts at 100. The report's score is the lowest of them.

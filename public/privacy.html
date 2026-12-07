@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy: Real Package</title>
+<meta name="description" content="What Real Package sends, caches and logs.">
+<link rel="canonical" href="https://real-package.flisk.si/privacy">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/shell.css">
+</head>
+<body>
+<main>
+<h1>Privacy</h1>
+<p>This page covers the Real Package website, its JSON API and its MCP server.</p>
+
+<h2>What you send</h2>
+<p>A check needs a registry name (npm or PyPI) and package names. There is no account or key, and the server has no database. Do not send names you need to keep private.</p>
+<p>The website and the JSON API put the names in the page or request address, so they can stay in your browser history and appear wherever request addresses are recorded.</p>
+
+<h2>Who receives the package names</h2>
+<p>To answer a check that is not cached, the server asks:</p>
+<ul>
+<li>for npm: <code>registry.npmjs.org</code> and <code>api.npmjs.org</code> (download counts)</li>
+<li>for PyPI: <code>pypi.org</code> and <code>pypistats.org</code> (download counts)</li>
+</ul>
+<p>These requests carry package names, and for some PyPI requests a version number, with a user agent that names Real Package. The code does not add your IP address or anything else about you to them. Those services handle the requests under their own policies.</p>
+
+<h2>What is cached</h2>
+<p>A complete result is stored under the registry and package names, without your IP address, and reused for up to 10 minutes, including for other people who ask for the same names in the same order. It is kept in Cloudflare's cache and in the server's memory. A copy in memory that is no longer used can remain until it is pushed out by newer results or that server process stops. Results where a registry failed to answer in a way that matters are not cached.</p>
+
+<h2>IP addresses and rate limits</h2>
+<p>Checks that are not cached are limited per hour. To count them, the server keeps your IPv4 address, or the first 64 bits of your IPv6 address, with a count and a start time, in memory only. The count starts again after an hour. The entry itself can remain in memory longer, until it is replaced or cleared or that server process stops. The address is also compared with Anthropic's published outbound ranges, which have a higher limit because many people share them.</p>
+
+<h2>Logs</h2>
+<p>The code writes one kind of log entry: the error, when a request fails unexpectedly. An error message can contain details of what was being processed.</p>
+<p>The site runs on Cloudflare, which receives every request, including your IP address and the request address, and may keep its own logs and statistics under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
+
+<h2>Cookies and tracking</h2>
+<p>The site's code sets no cookies, stores nothing in your browser's storage and loads no analytics or third-party scripts.</p>
+
+<h2>Your assistant</h2>
+<p>If you use the MCP server through an assistant, the assistant's provider handles your conversation under its own policy.</p>
+
+<h2>Contact</h2>
+<p><a href="https://flisk.si/">flisk.si</a></p>
+</main>
+<footer><a href="/">Real Package</a></footer>
+</body>
+</html>
