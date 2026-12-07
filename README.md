@@ -20,10 +20,12 @@ Remote MCP server, Streamable HTTP, no authentication: `https://real-package.fli
 - Claude Code: `claude mcp add --transport http real-package https://real-package.flisk.si/mcp`
 - claude.ai: Settings, Connectors, Add custom connector, paste the address.
 
-Claude Code plugin (skill and server), for those with access to this repository, working once the host is deployed:
+Claude Code plugin (skill and server), working once the host is deployed:
 `/plugin marketplace add flisk-sh/real-package`, then `/plugin install real-package@flisk-real-package`.
 
 JSON API: `GET /api/check?ecosystem=npm&names=react,express`
+
+Privacy: [`/privacy`](public/privacy.html).
 
 ## Score
 
