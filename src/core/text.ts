@@ -5,7 +5,7 @@
 /** One line, no control, invisible or bidi characters, no backticks (they would close the block), at most `max`. */
 export function clean(value: string, max = 300): string {
 	const line = value
-		.replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cn}\u2028\u2029]+/gu, " ")
+		.replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cn}\p{Default_Ignorable_Code_Point}\u2028\u2029]+/gu, " ")
 		.replace(/`/g, "'")
 		.replace(/\s+/g, " ")
 		.trim();

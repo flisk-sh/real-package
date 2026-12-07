@@ -28,7 +28,7 @@ Each package starts at 100. The report's score is the lowest of them.
 
 | Miss | Points |
 |---|---|
-| Does not exist, unpublished, or an npm security placeholder | 100 |
+| Does not exist, no installable version, or an npm security placeholder | 100 |
 | First published under 30 days ago (under 180 days) | 35 (15) |
 | Deprecated, yanked or marked inactive | 30 |
 | Close to a popular name, with under 100,000 weekly downloads | 30 |
@@ -38,7 +38,7 @@ Each package starts at 100. The report's score is the lowest of them.
 | PyPI release with no wheel | 10 |
 
 A fact that could not be read costs nothing and is reported as unknown. A package the registry did not answer for has
-no score.
+no score, and neither has one whose latest version's details could not be read.
 
 ## Limits
 
@@ -61,7 +61,8 @@ no score.
   innocent. A name that is not near the list gets no hint.
 - Anything about older versions than the latest, dependencies of a package, or private registries.
 - PyPI age is an estimate: for projects with 40 or more releases it is the earliest upload among the first files of the
-  index. PyPI's "latest" is the newest upload that does not look like a pre-release. PEP 792 project status
+  index. PyPI's "latest" is the highest version number, not a pre-release, among the 40 newest uploads; the release date is
+  that of the newest such upload. PEP 792 project status
   (archived, quarantined) is not read.
 
 ## Develop

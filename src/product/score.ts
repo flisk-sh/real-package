@@ -48,8 +48,8 @@ export function scorePackage(ecosystem: Ecosystem, f: Facts, now: number): Resul
 		return { ...base, score: 0, verdict: "does not exist" };
 	}
 	if (f.status === "unpublished") {
-		miss(100, "The package was unpublished; there is no version to install.", `Remove it and find a maintained replacement.${meant}`);
-		return { ...base, score: 0, verdict: "unpublished" };
+		miss(100, "The name is registered but has no version to install (unpublished or never released).", `Remove it and find a maintained replacement.${meant}`);
+		return { ...base, score: 0, verdict: "no installable version" };
 	}
 	if (f.status === "placeholder") {
 		miss(100, "npm holds this name with a security placeholder, not a real package.", `Remove it from your manifest and lockfile.${meant}`);
@@ -70,6 +70,9 @@ export function scorePackage(ecosystem: Ecosystem, f: Facts, now: number): Resul
 		miss(10, "Runs a script when installed.", "Read the script first; install with `npm install --ignore-scripts` if you do not need it. Many native packages need theirs.");
 	if (f.sourceOnly)
 		miss(10, "No wheel: installing runs the package's own build code.", "Read the source distribution first, or require wheels with `pip install --only-binary :all:`.");
+
+	// Deprecation and install scripts are the point of the check: without them there is no score to call a pass.
+	if (f.detailsRead === false) return { ...base, score: null, verdict: "exists, details unknown" };
 
 	const score = Math.max(0, 100 - misses.reduce((n, m) => n + m.points, 0));
 	const verdict = score >= 90 ? "exists, nothing notable" : score >= 60 ? "exists, worth a look" : "exists, check before installing";

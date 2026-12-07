@@ -17,10 +17,11 @@ function facts(p: Result): string {
 }
 
 export function reportText(report: Report): string {
+	const unscored = report.packages.filter((p) => p.score === null).length;
 	const out = [
 		report.score === null
-			? "Package check: no score, the registry could not answer."
-			: `Package check (${report.ecosystem}): lowest score ${report.score}/100`,
+			? "Package check: no score, the registry did not give enough to judge."
+			: `Package check (${report.ecosystem}): lowest score ${report.score}/100${unscored ? `; ${unscored} of ${report.packages.length} could not be scored` : ""}`,
 	];
 	const quoted: string[] = [];
 	for (const p of report.packages) {

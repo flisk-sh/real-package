@@ -3,6 +3,7 @@
 // failure is "unknown".
 import { Buffer } from "node:buffer";
 import { createGet, type Get, type Got, pool } from "../core/fetch";
+import { clean } from "../core/text";
 import { SITE } from "./site";
 
 export type Ecosystem = "npm" | "pypi";
@@ -45,7 +46,7 @@ export function packageName(ecosystem: Ecosystem, input: unknown): string | unde
 	if (typeof input !== "string") return undefined;
 	const name = input.trim();
 	if (ecosystem === "npm")
-		return name.length <= 214 && /^(@[\w~-][\w.~-]*\/)?[\w~-][\w.~-]*$/.test(name)
+		return name !== "-" && name.length <= 214 && /^(@[\w~-][\w.~-]*\/)?[\w~-][\w.~-]*$/.test(name)
 			? name
 			: undefined;
 	// PEP 503: case, "-", "_" and "." do not tell PyPI names apart.
@@ -117,11 +118,14 @@ async function npmPackage(name: string, get: Get): Promise<Facts> {
 
 	const data = parse(manifest);
 	const version = typeof data?.version === "string" ? data.version : undefined;
+	// A 200 that is not a manifest (an error page, say) tells nothing about the package.
+	if (!manifest.truncated && !version)
+		return { name, status: "unknown", note: "the registry's answer could not be read", partial: true };
 	const time = tailOk ? readTime(tail.bytes, version) : {};
 	const facts: Facts = {
 		name,
 		status: "found",
-		version,
+		version: version && clean(version, 60),
 		created: time.created,
 		released: time.released,
 		detailsRead: data !== undefined,
@@ -132,11 +136,12 @@ async function npmPackage(name: string, get: Get): Promise<Facts> {
 		facts.note = tailOk
 			? "age unknown: the package history is too long to read within the size cap"
 			: `age unknown: ${why(tail)}`;
-	if (version?.endsWith("-security")) facts.status = "placeholder";
-	if (data?.deprecated) facts.deprecated = String(data.deprecated);
+	// npm's holding packages are published as 0.0.1-security; a later "-security" version can be a real release.
+	if (version && /^0\.0\.\d+-security(\.\d+)?$/.test(version)) facts.status = "placeholder";
+	if (data?.deprecated) facts.deprecated = clean(String(data.deprecated), 200);
 	facts.scripts = ["preinstall", "install", "postinstall"]
 		.filter((hook) => typeof data?.scripts?.[hook] === "string")
-		.map((hook) => `${hook}: ${data.scripts[hook]}`);
+		.map((hook) => `${hook}: ${clean(data.scripts[hook], 200)}`);
 	return facts;
 }
 
@@ -173,20 +178,38 @@ export function readFeed(xml: string): { version: string; at?: string }[] {
 const FEED_LENGTH = 40;
 const PRERELEASE = /\d[.-]?(a|b|rc|alpha|beta|dev|pre)\d*/i;
 
+const parts = (version: string) => (version.match(/\d+/g) ?? []).map(Number);
+
+/** Orders final versions by their numbers, so a backport uploaded today (5.2.9) does not pass for the latest (6.0). */
+export function compareVersions(a: string, b: string): number {
+	const [x, y] = [parts(a), parts(b)];
+	for (let i = 0; i < Math.max(x.length, y.length); i++) {
+		const d = (x[i] ?? 0) - (y[i] ?? 0);
+		if (d) return d;
+	}
+	return 0;
+}
+
 async function pypiPackage(name: string, get: Get): Promise<Facts> {
 	const feed = await get(`${PYPI}rss/project/${name}/releases.xml`, 128 * 1024);
 	if (feed.status === 404) return { name, status: "missing" };
 	if (feed.status !== 200) return unknown(name, feed);
-	const releases = readFeed(new TextDecoder().decode(feed.bytes));
-	const latest = releases.find((r) => !PRERELEASE.test(r.version)) ?? releases[0];
-	if (!latest)
-		return { name, status: "found", note: "the name is registered but lists no release", detailsRead: false };
+	const xml = new TextDecoder().decode(feed.bytes);
+	if (!xml.includes("<rss"))
+		return { name, status: "unknown", note: "the registry's answer could not be read", partial: true };
+	const releases = readFeed(xml);
+	// A long feed cut at the size cap still holds the newest releases; an empty one has none to install.
+	const finals = releases.filter((r) => !PRERELEASE.test(r.version));
+	const newest = finals[0] ?? releases[0];
+	if (!newest)
+		return { name, status: "unpublished", note: "the name is registered but lists no release" };
+	const latest = finals.length ? [...finals].sort((a, b) => compareVersions(b.version, a.version))[0] : newest;
 
 	const facts: Facts = {
 		name,
 		status: "found",
-		version: latest.version,
-		released: latest.at,
+		version: clean(latest.version, 60),
+		released: newest.at,
 	};
 	const dates = (list: (string | undefined)[]) => list.filter((d): d is string => !!d).sort()[0];
 	if (releases.length < FEED_LENGTH) facts.created = dates(releases.map((r) => r.at));
@@ -216,7 +239,7 @@ async function pypiPackage(name: string, get: Get): Promise<Facts> {
 	}
 	const files: any[] = Array.isArray(data.urls) ? data.urls : [];
 	if (data.info?.yanked)
-		facts.deprecated = `yanked: ${data.info.yanked_reason || "no reason given"}`;
+		facts.deprecated = `yanked: ${clean(String(data.info.yanked_reason || "no reason given"), 200)}`;
 	else if (data.info?.classifiers?.includes("Development Status :: 7 - Inactive"))
 		facts.deprecated = "marked Development Status :: 7 - Inactive";
 	facts.sourceOnly = files.length > 0 && !files.some((f) => f?.packagetype === "bdist_wheel");

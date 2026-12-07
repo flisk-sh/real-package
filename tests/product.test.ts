@@ -86,7 +86,7 @@ describe("npm", () => {
 
 const feed = (n: number) =>
 	new Response(
-		`<rss><channel>${Array.from({ length: n }, (_, i) => `<item><title>1.${n - i}</title><pubDate>Thu, 14 May 2020 19:25:26 GMT</pubDate></item>`).join("")}</channel></rss>`,
+		`<rss version="2.0"><channel>${Array.from({ length: n }, (_, i) => `<item><title>1.${n - i}</title><pubDate>Thu, 14 May 2020 19:25:26 GMT</pubDate></item>`).join("")}</channel></rss>`,
 	);
 
 describe("pypi", () => {
@@ -111,6 +111,40 @@ describe("pypi", () => {
 		const facts = await lookUp("pypi", Array.from({ length: MAX_NAMES }, (_, i) => `p${i}`));
 		expect(facts[0].created).toBe("2011-02-14T00:00:00.000Z");
 		expect(seen.length).toBeLessThanOrEqual(FETCH_BUDGET);
+	});
+});
+
+describe("unreadable answers are never a pass", () => {
+	it("treats a 200 that is not registry data as unknown", async () => {
+		network(() => new Response("<html>hello</html>"));
+		for (const ecosystem of ["npm", "pypi"] as const)
+			expect(score(ecosystem, await lookUp(ecosystem, ["thing"]), NOW).packages[0]).toMatchObject({ status: "unknown", score: null });
+	});
+
+	it("gives no score when the manifest is over the cap", async () => {
+		network((url) => (url.endsWith("/latest") ? new Response("x".repeat(300_000)) : undefined));
+		const report = score("npm", await lookUp("npm", ["huge"]), NOW);
+		expect(report.packages[0]).toMatchObject({ status: "found", score: null, verdict: "exists, details unknown" });
+	});
+
+	it("does not pass a PyPI name without releases", async () => {
+		network((url) => (url.endsWith("releases.xml") ? feed(0) : undefined));
+		expect(score("pypi", await lookUp("pypi", ["empty"]), NOW).score).toBe(0);
+	});
+
+	it("takes the highest version, not the latest backport", async () => {
+		network((url) => {
+			if (url.endsWith("releases.xml"))
+				return new Response('<rss><item><title>5.2.9</title></item><item><title>6.0</title></item><item><title>7.0rc1</title></item></rss>');
+			if (url.endsWith("/json")) return json({ info: {}, urls: [] });
+		});
+		expect((await lookUp("pypi", ["django"]))[0].version).toBe("6.0");
+	});
+
+	it("does not call a later -security release a placeholder", async () => {
+		network(npm("patched", { version: "2.1.0-security" }, "2020-01-01T00:00:00Z", 5000));
+		expect((await lookUp("npm", ["patched"]))[0].status).toBe("found");
+		expect(target("npm", ["-"])).toHaveProperty("error");
 	});
 });
 

@@ -10,7 +10,7 @@ const el = (tag, text, className) => {
 function item(p) {
 	const li = el("li");
 	const tone = p.score === null ? "warn" : p.score >= 90 ? "ok" : p.score >= 60 ? "warn" : "bad";
-	li.append(el("strong", `${p.name}: `), el("span", p.score === null ? "unknown" : `${p.verdict} (${p.score}/100)`, tone));
+	li.append(el("strong", `${p.name}: `), el("span", p.score === null ? p.verdict : `${p.verdict} (${p.score}/100)`, tone));
 	const facts = [
 		p.version && `version ${p.version}`,
 		p.created && `first published ${p.created.slice(0, 10)}`,
@@ -36,7 +36,8 @@ async function run(ecosystem, names) {
 		const response = await fetch(`/api/check?${new URLSearchParams({ ecosystem, names })}`);
 		const body = await response.json();
 		if (!response.ok) throw new Error(body.error);
-		$("score").textContent = body.score === null ? "No score: the registry did not answer" : `Lowest score: ${body.score} / 100`;
+		const unscored = body.packages.filter((p) => p.score === null).length;
+		$("score").textContent = body.score === null ? "No score: the registry did not give enough to judge" : `Lowest score: ${body.score} / 100${unscored ? `, ${unscored} not scored` : ""}`;
 		$("packages").replaceChildren(...body.packages.map(item));
 		$("status").textContent = "";
 		$("result").hidden = false;
