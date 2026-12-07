@@ -1,0 +1,15 @@
+{
+  "name": "flisk-real-package",
+  "description": "Flisk's Real Package plugin. Check that an npm or PyPI package is real before you install it: age, deprecation, install scripts and a score out of 100. Free, no account.",
+  "owner": {
+    "name": "Flisk",
+    "url": "https://flisk.sh"
+  },
+  "plugins": [
+    {
+      "name": "real-package",
+      "source": "./plugins/real-package",
+      "description": "Check that an npm or PyPI package is real before you install it: age, deprecation, install scripts and a score out of 100. Free, no account."
+    }
+  ]
+}

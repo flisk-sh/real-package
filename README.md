@@ -20,6 +20,9 @@ Remote MCP server, Streamable HTTP, no authentication: `https://real-package.fli
 - Claude Code: `claude mcp add --transport http real-package https://real-package.flisk.si/mcp`
 - claude.ai: Settings, Connectors, Add custom connector, paste the address.
 
+Claude Code plugin (skill and server), for those with access to this repository, working once the host is deployed:
+`/plugin marketplace add flisk-sh/real-package`, then `/plugin install real-package@flisk-real-package`.
+
 JSON API: `GET /api/check?ecosystem=npm&names=react,express`
 
 ## Score
@@ -30,6 +33,7 @@ Each package starts at 100. The report's score is the lowest of them.
 |---|---|
 | Does not exist, no installable version, or an npm security placeholder | 100 |
 | First published under 30 days ago (under 180 days) | 35 (15) |
+| Age could not be read | 15 |
 | Deprecated, yanked or marked inactive | 30 |
 | Close to a popular name, with under 100,000 weekly downloads | 30 |
 | Under 100 weekly downloads (under 1,000) | 20 (10) |
@@ -37,7 +41,7 @@ Each package starts at 100. The report's score is the lowest of them.
 | npm `preinstall`, `install` or `postinstall` script | 10 |
 | PyPI release with no wheel | 10 |
 
-A fact that could not be read costs nothing and is reported as unknown. A package the registry did not answer for has
+Except for age, a fact that could not be read costs nothing and is reported as unknown. A package the registry did not answer for has
 no score, and neither has one whose latest version's details could not be read.
 
 ## Limits

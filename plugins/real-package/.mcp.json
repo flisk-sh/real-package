@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "real-package": {
+      "type": "http",
+      "url": "https://real-package.flisk.si/mcp"
+    }
+  }
+}

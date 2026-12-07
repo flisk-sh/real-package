@@ -60,6 +60,8 @@ export function scorePackage(ecosystem: Ecosystem, f: Facts, now: number): Resul
 		miss(30, `The name is close to the popular package "${near}". This is only a hint: it may well be unrelated and fine.`, `Confirm you meant "${f.name}" and not "${near}" by reading the project's page and repository.`);
 	if (ageDays !== undefined && ageDays < 180)
 		miss(ageDays < 30 ? 35 : 15, `First published ${ageDays} days ago.`, "Check who publishes it and read the source before installing; pin the exact version.");
+	if (ageDays === undefined)
+		miss(15, "Age unknown, so a very new package cannot be ruled out.", "Check the first release date on the package's registry page before installing.");
 	if (f.deprecated)
 		miss(30, "Deprecated, yanked or marked inactive by its publisher.", "Use the replacement named in the publisher's message, or pick a maintained package.");
 	if (releaseAgeDays !== undefined && releaseAgeDays > 730)
