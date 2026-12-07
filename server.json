@@ -5,6 +5,10 @@
   "description": "Check npm and PyPI names before installing: existence, age, deprecation, install scripts.",
   "version": "1.0.0",
   "websiteUrl": "https://real-package.flisk.si/",
+  "repository": {
+    "url": "https://github.com/flisk-sh/real-package",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
