@@ -211,7 +211,7 @@ async function pypiPackage(name: string, get: Get): Promise<Facts> {
 		version: clean(latest.version, 60),
 		released: newest.at,
 	};
-	const dates = (list: (string | undefined)[]) => list.filter((d): d is string => !!d).sort()[0];
+	const dates = (list: (string | undefined)[]) => list.filter((d): d is string => !!d).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))[0];
 	if (releases.length < FEED_LENGTH) facts.created = dates(releases.map((r) => r.at));
 	else {
 		// A long history: the first files of the simple index are the lowest versions.
