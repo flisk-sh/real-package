@@ -1,78 +1,79 @@
 {
- "measuredAt": "2026-12-18T22:30:49.088Z",
- "url": "https://real-package.flisk.si/mcp",
- "userAgent": "gel-mcp-probe/1.0 (+https://github.com/flisk-sh/gel)",
- "ok": true,
- "server": {
-  "name": "real-package",
-  "title": "Real Package MCP",
-  "version": "1.0.0"
- },
- "protocol": {
-  "modern": true,
-  "legacy": true,
-  "negotiated": "2025-06-18"
- },
- "capabilities": [
-  "tools"
- ],
- "tools": [
-  {
-   "name": "check_packages",
-   "title": "Check that packages are real",
-   "descriptionLength": 432,
-   "annotations": true,
-   "readOnlyHint": true
-  }
- ],
- "steps": [
-  {
-   "step": "discover",
-   "method": "server/discover",
-   "required": false,
-   "ok": true,
-   "status": 200,
-   "ms": 226
+  "measuredAt": "2026-12-19T21:38:07.941Z",
+  "url": "https://real-package.flisk.si/mcp",
+  "userAgent": "gel-mcp-probe/1.0 (+https://github.com/flisk-sh/gel)",
+  "auth": "none",
+  "ok": true,
+  "server": {
+    "name": "real-package",
+    "title": "Real Package MCP",
+    "version": "1.0.0"
   },
-  {
-   "step": "initialize",
-   "method": "initialize",
-   "required": true,
-   "ok": true,
-   "status": 200,
-   "ms": 76
+  "protocol": {
+    "modern": true,
+    "legacy": true,
+    "negotiated": "2025-06-18"
   },
-  {
-   "step": "initialized",
-   "method": "notifications/initialized",
-   "required": true,
-   "ok": true,
-   "status": 202,
-   "ms": 34
-  },
-  {
-   "step": "tools/list",
-   "method": "tools/list",
-   "required": true,
-   "ok": true,
-   "status": 200,
-   "ms": 119
-  },
-  {
-   "step": "tools/list (2026-07-28)",
-   "method": "tools/list",
-   "required": true,
-   "ok": true,
-   "status": 200,
-   "ms": 67
-  },
-  {
-   "step": "GET",
-   "method": "GET",
-   "required": true,
-   "ok": true,
-   "status": 405,
-   "ms": 53
-  }
- ]
+  "capabilities": [
+    "tools"
+  ],
+  "tools": [
+    {
+      "name": "check_packages",
+      "title": "Check that packages are real",
+      "descriptionLength": 432,
+      "annotations": true,
+      "readOnlyHint": true
+    }
+  ],
+  "steps": [
+    {
+      "step": "discover",
+      "method": "server/discover",
+      "required": false,
+      "ok": true,
+      "status": 200,
+      "ms": 111
+    },
+    {
+      "step": "initialize",
+      "method": "initialize",
+      "required": true,
+      "ok": true,
+      "status": 200,
+      "ms": 17
+    },
+    {
+      "step": "initialized",
+      "method": "notifications/initialized",
+      "required": true,
+      "ok": true,
+      "status": 202,
+      "ms": 47
+    },
+    {
+      "step": "tools/list",
+      "method": "tools/list",
+      "required": true,
+      "ok": true,
+      "status": 200,
+      "ms": 79
+    },
+    {
+      "step": "tools/list (2026-07-28)",
+      "method": "tools/list",
+      "required": true,
+      "ok": true,
+      "status": 200,
+      "ms": 16
+    },
+    {
+      "step": "GET",
+      "method": "GET",
+      "required": true,
+      "ok": true,
+      "status": 405,
+      "ms": 14
+    }
+  ]
 }
