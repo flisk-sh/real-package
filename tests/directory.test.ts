@@ -22,16 +22,10 @@ describe("directory listing", () => {
 		}
 	});
 
-	it("has a 512x512 PNG icon and a linked privacy page that names every host queried", async () => {
+	it("has a 512x512 PNG icon and a link to the shared privacy notice", async () => {
 		const png = new DataView(await file("icon-512.png").arrayBuffer());
 		expect([png.getUint32(0), png.getUint32(16), png.getUint32(20)]).toEqual([0x89504e47, 512, 512]);
-		expect(await file("index.html").text()).toContain('href="/privacy"');
-		const privacy = await file("privacy.html").text();
-		const source = await Bun.file(new URL("../src/product/registry.ts", import.meta.url)).text();
-		const hosts = [...source.matchAll(/https:\/\/([a-z.]+)\//g)].map((m) => m[1]);
-		expect(hosts.length).toBe(4);
-		for (const host of hosts) expect(privacy).toContain(host);
-		// The page's CSP allows no inline script or style.
-		expect(privacy).not.toMatch(/<script|<style| style=/);
+		expect(await file("index.html").text()).toContain('href="https://flisk.si/privacy/"');
+		expect(await file("_redirects").text()).toContain("/privacy https://flisk.si/privacy/ 301");
 	});
 });
