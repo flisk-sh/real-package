@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /api/
 Allow: /
+
+Sitemap: https://real-package.flisk.si/sitemap.xml
