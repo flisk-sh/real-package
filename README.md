@@ -5,7 +5,7 @@ Does this npm or PyPI package exist, and is it worth a second look before you in
 latest release, deprecation, weekly downloads where available, install scripts, a similar-name hint and a 0-100 score
 with a fix for every miss. No account, key, database or AI model.
 
-The intended host is `real-package.flisk.si`. It is not deployed yet.
+Live at https://real-package.flisk.si.
 
 ## What to ask
 
@@ -15,12 +15,14 @@ The intended host is `real-package.flisk.si`. It is not deployed yet.
 
 ## Connect
 
+<a href="https://mcps.flisk.si/#real-package"><img width="380" height="200" src="https://mcps.flisk.si/card/real-package.svg" alt="Real Package MCP server"></a>
+
 Remote MCP server, Streamable HTTP, no authentication: `https://real-package.flisk.si/mcp`
 
 - Claude Code: `claude mcp add --transport http real-package https://real-package.flisk.si/mcp`
 - claude.ai: Settings, Connectors, Add custom connector, paste the address.
 
-Claude Code plugin (skill and server), working once the host is deployed:
+Claude Code plugin (skill and server):
 `/plugin marketplace add flisk-sh/real-package`, then `/plugin install real-package@flisk-real-package`.
 
 JSON API: `GET /api/check?ecosystem=npm&names=react,express`
