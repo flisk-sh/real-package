@@ -1,0 +1,17 @@
+# Real Package
+
+> Says if npm and PyPI packages exist, how old they are and if they are kept up, with a score from 0 to 100. Free, without an account or a key.
+
+## API
+
+- [Description of the API](https://real-package.flisk.si/openapi.json): OpenAPI 3.1, every call with its answers
+- [Example](https://real-package.flisk.si/api/check?ecosystem=npm&names=react,express)
+
+## For agents
+
+- MCP server without sign-in: `https://real-package.flisk.si/mcp` (Streamable HTTP)
+
+## More
+
+- [Source code](https://github.com/flisk-sh/real-package)
+- [All Flisk APIs](https://platform.flisk.si/apis)

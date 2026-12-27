@@ -26,6 +26,7 @@ Claude Code plugin (skill and server):
 `/plugin marketplace add flisk-sh/real-package`, then `/plugin install real-package@flisk-real-package`.
 
 JSON API: `GET /api/check?ecosystem=npm&names=react,express`
+Every call and answer: `/openapi.json` (`public/openapi.json`). Everybody together may start 5,000 new checks a day.
 
 Privacy: [`/privacy`](public/privacy.html).
 
