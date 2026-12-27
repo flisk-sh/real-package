@@ -48,13 +48,13 @@ export function target(ecosystem: unknown, names: unknown): { key: string } | { 
 	return { key: `${ecosystem} ${[...new Set(valid)].join(" ")}` };
 }
 
-export function createApp(deps: { cache?: SharedCache } = {}): App {
+export function createApp(deps: { cache?: SharedCache; dayWait?: () => Promise<number> } = {}): App {
 	const check = createChecker<Report>(
 		async (key) => {
 			const [ecosystem, ...names] = key.split(" ") as [Ecosystem, ...string[]];
 			return score(ecosystem, await lookUp(ecosystem, names));
 		},
-		{ cache: deps.cache, cacheable: (r: Report) => !r.packages.some((p) => p.partial) },
+		{ cache: deps.cache, dayWait: deps.dayWait, cacheable: (r: Report) => !r.packages.some((p) => p.partial) },
 	);
 	return {
 		mcp: (ip) => ({
