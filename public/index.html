@@ -15,38 +15,63 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A package with a check mark">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10110f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">
 <link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/product.css">
 <script src="/app.js" defer></script>
-<script src="https://flisk.si/assets/bar.js" defer></script></head>
+<script src="https://flisk.si/assets/bar.js" defer></script>
+<script src="https://flisk.si/assets/footer.js" defer></script>
+</head>
 <body>
-<main>
-<h1>Real Package</h1>
-<p>Does this npm or PyPI package exist, and is it worth a second look before you install it?</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hd"><div class="top"><a class="brand" href="/">Real Package</a><nav aria-label="Real Package"><a href="#agents">For your assistant</a><a href="#limits">Limits</a><a href="https://github.com/flisk-sh/real-package">GitHub</a></nav></div></div>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap stage">
+<div class="ask">
+<h1>Name a package. <span class="px">See if it is real.</span></h1>
+<p class="lede">Assistants invent package names, and strangers register them. Look before you install.</p>
 <form id="form" action="/" method="get">
-<label for="ecosystem">Registry</label>
-<p><select id="ecosystem" name="ecosystem"><option value="npm">npm</option><option value="pypi">PyPI</option></select></p>
-<label for="names">Package names, up to 15, separated by spaces or commas</label>
+<fieldset><legend>Registry</legend>
+<label><input type="radio" name="ecosystem" value="npm" checked> npm</label>
+<label><input type="radio" name="ecosystem" value="pypi"> PyPI</label>
+</fieldset>
+<label for="names">Package names, up to 15</label>
 <div class="row">
 <input id="names" name="names" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="react express" required maxlength="2000">
-<button type="submit">Check</button>
+<button class="btn" type="submit">Check</button>
 </div>
 </form>
+<p class="try">Try <button type="button" data-try="react">react</button> <button type="button" data-try="expres left-pad">expres left-pad</button></p>
 <noscript><p>This form needs JavaScript. The JSON API works without it: <code>/api/check?ecosystem=npm&amp;names=react</code></p></noscript>
 <p id="status" role="status"></p>
-<div id="result" hidden>
+<div id="verdict" hidden>
 <h2 id="score" tabindex="-1"></h2>
-<ul id="packages"></ul>
+<p id="facts"></p>
 </div>
-<h2>Use it from your assistant</h2>
-<p>Add this remote MCP server, no account or key:</p>
+</div>
+<div class="shown">
+<h2 class="cap" id="shown-heading">Packages</h2>
+<div id="shown"></div>
+</div>
+</div></section>
+<section><div class="wrap duo">
+<div>
+<h2 id="agents">Ask your assistant</h2>
+<p>Add this remote MCP server. It needs no account or key.</p>
 <pre tabindex="0"><code>https://real-package.flisk.si/mcp</code></pre>
 <p>Then ask: "Check that every dependency you just added is real."</p>
-<h2>What it cannot tell</h2>
-<p>It reads registry metadata, not code, and has no vulnerability database. A high score does not mean a package is safe. A similar name is only a hint. "Unknown" means the registry did not answer, not that the package is missing.</p>
+</div>
+<div>
+<h2 id="limits">What it cannot tell</h2>
+<p>It reads registry metadata, not code, and has no vulnerability database. A high score does not mean a package is safe. A similar name is only a hint.</p>
+<p>"Unknown" means the registry did not answer, not that the package is missing.</p>
+</div>
+</div></section>
 </main>
-<footer><a href="https://flisk.si/privacy/">Privacy</a>. <a href="https://github.com/flisk-sh/real-package">Source (MIT)</a></footer>
+<footer><a href="https://flisk.si/privacy/">Privacy</a>. <a href="https://github.com/flisk-sh/real-package">Source (MIT)</a>.</footer>
 </body>
 </html>
